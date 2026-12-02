@@ -1,0 +1,18 @@
+[Unit]
+Description=Noah Send Microservice
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/send_service
+Environment=SEND_STORAGE=/www/send_storage
+Environment=MAX_FILE_SIZE=2147483648
+Environment=MAX_TOTAL_SIZE=12884901888
+Environment=FILE_TTL=604800
+ExecStart=/root/send_service/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8003
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
